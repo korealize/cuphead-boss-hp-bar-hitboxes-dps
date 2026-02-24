@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net35</TargetFramework>
+    <AssemblyName>BossHPBar</AssemblyName>
+    <RootNamespace>BossHPBar</RootNamespace>
+    <Nullable>disable</Nullable>
+    <LangVersion>7.3</LangVersion>
+    <!-- Change this to your Cuphead install path -->
+    <CupheadPath>C:\GOG Games\Cuphead</CupheadPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- BepInEx references – adjust path if needed -->
+    <Reference Include="BepInEx">
+      <HintPath>$(CupheadPath)\BepInEx\core\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(CupheadPath)\BepInEx\core\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Unity + game references -->
+    <Reference Include="UnityEngine">
+      <HintPath>$(CupheadPath)\Cuphead_Data\Managed\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(CupheadPath)\Cuphead_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(CupheadPath)\Cuphead_Data\Managed\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(CupheadPath)\Cuphead_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+<Reference Include="UnityEngine.Physics2DModule">
+  <HintPath>$(CupheadPath)\Cuphead_Data\Managed\UnityEngine.Physics2DModule.dll</HintPath>
+  <Private>false</Private>
+</Reference>
+
+  </ItemGroup>
+
+  <!-- Auto-copy the built DLL into BepInEx plugins folder -->
+  <Target Name="CopyToPlugins" AfterTargets="Build">
+    <Copy
+      SourceFiles="$(OutputPath)$(AssemblyName).dll"
+      DestinationFolder="$(CupheadPath)\BepInEx\plugins\BossHPBar"
+      SkipUnchangedFiles="false" />
+  </Target>
+
+</Project>
